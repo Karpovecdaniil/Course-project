@@ -1,55 +1,33 @@
-/*
- * Интерфейс прототипа: каталог, корзина, оформление заказа.
- * Данные берутся из data.js, логика подбора размера — из smartfit.js.
- */
 (() => {
   "use strict";
-
-  /* ======================= Вспомогательные функции ======================= */
-
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => Array.from(document.querySelectorAll(selector));
-
-  /* Экранирование значений, подставляемых в HTML-строки */
   const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ESCAPES[char]);
-
   const moneyFormat = new Intl.NumberFormat("ru-BY", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const money = (value) => moneyFormat.format(value) + " BYN";
-
   const icon = (name) => '<svg aria-hidden="true"><use href="#' + name + '-icon"/></svg>';
   const byId = Object.fromEntries(PRODUCTS.map((product) => [product.id, product]));
-
   const MAX_QTY = 10;
   const STORAGE_KEY = "mf-smartfit-profile";
-  /* Белорусский мобильный номер: +375 или 80, код оператора, 7 цифр */
   const PHONE_PATTERN = /^(?:\+375|80)[\s-]?\(?(?:25|29|33|44)\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}$/;
-
-  /* ============================== Состояние ============================== */
-
   const defaultProfile = () => ({
     height: "170–176", figure: "Песочные часы", fit: "Regular Fit", smart: true,
     chest: 90, waist: 75, hips: 95
   });
-
   const state = {
     profile: defaultProfile(),
     page: "catalog",
-    filter: "",            /* категория или коллекция из верхнего меню */
+    filter: "",           
     onlyFavorites: false,
-    showAll: false,        /* «Показать больше рекомендаций» */
+    showAll: false,        
     promoApplied: false
   };
-
   const basket = new Map();      /* id товара → { qty, size } */
   const favorites = new Set();
-
   const profileForm = $("#profile-form");
   const orderForm = $("#order-form");
   let toastTimer;
-
-  /* ================= Профиль Smart Fit (форма и хранение) ================= */
-
   function readFormProfile() {
     const data = new FormData(profileForm);
     return {
@@ -62,7 +40,6 @@
       hips: Number(data.get("hips"))
     };
   }
-
   function applyProfileToForm(profile) {
     const form = profileForm.elements;
     form.height.value = profile.height;
@@ -81,14 +58,11 @@
       output.value = profileForm.elements[output.dataset.for].value;
     }
   }
-
-  /* Блок «Ваш размер» с разбивкой по меркам */
   function updateSizeResult() {
     const zones = SmartFit.sizeByZones(readFormProfile());
     $("#size-result").innerHTML = "Ваш размер: <strong>" + zones.result + "</strong>" +
       "<span>грудь " + zones.chest + " · талия " + zones.waist + " · бёдра " + zones.hips + "</span>";
   }
-
   function loadProfile() {
     const profile = defaultProfile();
     try {
@@ -121,8 +95,6 @@
     renderCart();
   }
 
-  /* ============================== Уведомление ============================== */
-
   function notify(message) {
     const toast = $("#toast");
     toast.textContent = message;
@@ -130,8 +102,6 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2400);
   }
-
-  /* ================================ Каталог ================================ */
 
   function visibleProducts() {
     const query = $("#search").value.trim().toLocaleLowerCase("ru");
@@ -191,8 +161,6 @@
     }
     $("#favorites").setAttribute("aria-pressed", String(state.onlyFavorites));
   }
-
-  /* ================================ Корзина ================================ */
 
   function itemCount() {
     let total = 0;
@@ -302,8 +270,6 @@
     if (target) target.focus({ preventScroll: true });
   }
 
-  /* ============================== Навигация ============================== */
-
   function show(page, moveFocus = true) {
     if (page === "checkout" && !basket.size) page = "cart";
     const changed = state.page !== page;
@@ -326,7 +292,6 @@
     $("#filters-toggle").setAttribute("aria-expanded", String(open));
   }
 
-  /* ============================ Обработчики событий ============================ */
 
   document.addEventListener("click", (event) => {
     const target = event.target.closest("[data-action]");
@@ -440,7 +405,6 @@
     $('[data-size-for="' + id + '"]')?.focus();
   });
 
-  /* Промокод */
   $("#offer").addEventListener("click", () => $("#offer-dialog").showModal());
   $("#promo-form").addEventListener("submit", (event) => {
     event.preventDefault();
@@ -452,7 +416,6 @@
     renderCart();
   });
 
-  /* Оформление заказа: телефон проверяется браузером по сообщению из setCustomValidity */
   const phoneInput = orderForm.elements.phone;
   const checkPhone = () => phoneInput.setCustomValidity(
     PHONE_PATTERN.test(phoneInput.value.trim()) ? "" : "Введите номер в формате +375 29 123-45-67");
@@ -468,7 +431,6 @@
     $("#success").showModal();
   });
 
-  /* Окно «Заказ оформлен» закрывается и кнопкой, и клавишей Esc — сброс выполняем по событию close */
   $("#success").addEventListener("close", () => {
     basket.clear();
     state.promoApplied = false;
@@ -478,7 +440,6 @@
     show("catalog");
   });
 
-  /* ============================== Запуск ============================== */
 
   state.profile = loadProfile();
   applyProfileToForm(state.profile);
