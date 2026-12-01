@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MODERN FASHION — Smart Fit (прототип)</title>
+  <!-- Тема оформления: css/theme-light.css (светлая) или css/theme-dark.css (тёмная) -->
+  <link rel="stylesheet" href="css/theme-light.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Спрайт иконок -->
+<svg aria-hidden="true" style="display:none">
+  <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="scan-icon" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></symbol>
+  <symbol id="profile-icon" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></symbol>
+  <symbol id="bag-icon" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 6V4h8v2m-8 5a4 4 0 0 0 8 0"/></symbol>
+  <symbol id="heart-icon" viewBox="0 0 24 24"><path d="M20 5a5 5 0 0 0-8 1 5 5 0 0 0-8-1c-3 3-1 7 1 9l7 6 7-6c2-2 4-6 1-9Z"/></symbol>
+  <symbol id="star-icon" viewBox="0 0 24 24"><path d="m12 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2Zm7 13v5m-2.5-2.5h5M4 3v5M1.5 5.5h5"/></symbol>
+  <symbol id="shield-icon" viewBox="0 0 24 24"><path d="m12 3 7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6Zm-3 9 2 2 4-4"/></symbol>
+  <symbol id="arrow-icon" viewBox="0 0 24 24"><path d="m11 6-6 6 6 6m-6-6h14"/></symbol>
+  <symbol id="filter-icon" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+</svg>
+
+<noscript><p class="noscript">Для работы прототипа нужен JavaScript.</p></noscript>
+
+<header class="site-header">
+  <div class="container header-row">
+    <button class="brand" type="button" data-action="go" data-page="catalog">
+      <strong class="brand__name">MODERN<span>FASHION</span></strong>
+      <small>Интеллектуальная система подбора одежды</small>
+    </button>
+
+    <label class="search">
+      <svg aria-hidden="true"><use href="#search-icon"/></svg>
+      <input id="search" type="search" aria-label="Поиск товаров и брендов" placeholder="Поиск товаров, брендов...">
+      <button class="icon-btn" type="button" data-action="scan" aria-label="Поиск по фото (сканер)"><svg aria-hidden="true"><use href="#scan-icon"/></svg></button>
+    </label>
+
+    <div class="tools">
+      <button class="icon-btn" id="favorites" type="button" data-action="favorites" aria-label="Избранное" aria-pressed="false"><svg aria-hidden="true"><use href="#heart-icon"/></svg></button>
+      <button class="icon-btn" id="profile" type="button" data-action="profile" aria-label="Личный кабинет: Smart Fit и анатомический профиль"><svg aria-hidden="true"><use href="#profile-icon"/></svg></button>
+      <button class="icon-btn" type="button" data-action="go" data-page="cart" aria-label="Корзина"><svg aria-hidden="true"><use href="#bag-icon"/></svg><span id="cart-count" class="count" hidden>0</span></button>
+    </div>
+  </div>
+
+  <nav class="nav" id="navigation" aria-label="Категории и коллекции">
+    <div class="container nav__row">
+      <div class="nav__group">
+        <button type="button" data-action="filter" data-value="Платья" aria-pressed="false">Платья</button>
+        <button type="button" data-action="filter" data-value="Костюмы" aria-pressed="false">Костюмы</button>
+        <button type="button" data-action="filter" data-value="Верхняя одежда" aria-pressed="false">Верхняя одежда</button>
+        <button type="button" data-action="filter" data-value="Аксессуары" aria-pressed="false">Аксессуары</button>
+      </div>
+      <div class="nav__group">
+        <button class="pill" type="button" data-action="filter" data-value="new" aria-pressed="false">NEW YEAR COLLECTIONS 2026</button>
+        <button class="pill" type="button" data-action="filter" data-value="mf" aria-pressed="false">MF x Olga Buzova</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- ===== Каталог ===== -->
+  <section class="frame" id="catalog-frame" aria-label="Каталог">
+    <div class="promo">
+      <div class="container promo__inner">
+        <p class="promo__label"><svg aria-hidden="true"><use href="#star-icon"/></svg> СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ</p>
+        <h1 tabindex="-1">Скидка 10% на первый заказ через приложение</h1>
+        <p class="promo__text">Скачайте наше приложение и получите персональную скидку на первую покупку. Эксклюзивные коллекции и ранний доступ к новинкам!</p>
+        <button class="btn btn--primary" type="button" id="offer">Получить скидку</button>
+      </div>
+    </div>
+
+    <div class="container catalog">
+      <aside class="panel filters" id="smart-fit" aria-label="Фильтры Smart Fit">
+        <button class="btn filters__toggle" id="filters-toggle" type="button" data-action="filters-toggle" aria-expanded="false" aria-controls="filters-body">
+          <svg aria-hidden="true"><use href="#filter-icon"/></svg> Фильтры и Smart Fit
+        </button>
+
+        <div class="filters__body" id="filters-body">
+          <div class="filters__head">
+            <h2>Фильтры</h2>
+            <button class="link-btn" id="reset" type="button">↻ Сбросить всё</button>
+          </div>
+          <p class="filters__title"><svg aria-hidden="true"><use href="#shield-icon"/></svg><strong>Smart Fit</strong></p>
+
+          <form id="profile-form">
+            <label class="smart-switch">
+              <span><strong>Учитывать мой профиль</strong><span class="muted small">Подбор размера и посадки</span></span>
+              <input class="switch" type="checkbox" name="smart" checked>
+            </label>
+
+            <fieldset class="field-group">
+              <legend>Анатомические параметры</legend>
+              <label for="height">Рост, см</label>
+              <select name="height" id="height">
+                <option>158–164</option>
+                <option>165–169</option>
+                <option selected>170–176</option>
+                <option>177–182</option>
+                <option>183–188</option>
+                <option>189+</option>
+              </select>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend>Тип фигуры</legend>
+              <div class="choices">
+                <label><input type="radio" name="figure" value="Песочные часы" checked> Песочные часы</label>
+                <label><input type="radio" name="figure" value="Прямоугольник"> Прямоугольник</label>
+                <label><input type="radio" name="figure" value="Груша"> Груша</label>
+                <label><input type="radio" name="figure" value="Перевёрнутый треугольник"> Перевёрнутый треугольник</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend>Предпочтения в посадке</legend>
+              <div class="choices">
+                <label><input type="radio" name="fit" value="Slim Fit"> Slim Fit</label>
+                <label><input type="radio" name="fit" value="Regular Fit" checked> Regular Fit</label>
+                <label><input type="radio" name="fit" value="Oversize"> Oversize</label>
+              </div>
+            </fieldset>
+
+            <div class="measures">
+              <label>Обхват груди: <output data-for="chest">90</output> см <input type="range" name="chest" min="72" max="116" value="90"></label>
+              <label>Обхват талии: <output data-for="waist">75</output> см <input type="range" name="waist" min="54" max="105" value="75"></label>
+              <label>Обхват бёдер: <output data-for="hips">95</output> см <input type="range" name="hips" min="76" max="125" value="95"></label>
+            </div>
+
+            <p class="size-result" id="size-result" role="status"></p>
+
+            <button class="btn btn--accent btn--block" type="submit">Сохранить профиль</button>
+          </form>
+        </div>
+      </aside>
+
+      <section class="panel catalog__body" id="recommendations">
+        <h2 class="section-title"><svg aria-hidden="true"><use href="#star-icon"/></svg><span id="catalog-title">Рекомендовано для вас</span></h2>
+        <p class="muted section-desc" id="catalog-desc"></p>
+        <div class="products" id="products"></div>
+        <div class="more" id="more-wrap">
+          <button class="btn btn--wide" type="button" data-action="more">Показать больше рекомендаций</button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ===== Корзина ===== -->
+  <section class="frame container page" id="cart-frame" aria-label="Корзина" hidden>
+    <button class="link-btn back" type="button" data-action="go" data-page="catalog"><svg aria-hidden="true"><use href="#arrow-icon"/></svg> Продолжить покупки</button>
+    <div class="page-title">
+      <svg aria-hidden="true"><use href="#bag-icon"/></svg>
+      <h1 tabindex="-1">Корзина</h1>
+      <span class="muted" id="item-count"></span>
+    </div>
+    <div class="two-col">
+      <div class="stack">
+        <section class="panel box"><h2>Список покупок</h2><div id="cart-items"></div></section>
+        <section class="panel box" id="cross-section">
+          <h2>Составим образ</h2>
+          <p class="muted">Аксессуары, которые подходят к вашим покупкам.</p>
+          <div class="cross" id="cross-items"></div>
+        </section>
+      </div>
+      <aside class="panel box summary">
+        <h2>Промокод</h2>
+        <form class="promo-form" id="promo-form">
+          <input name="promo" aria-label="Промокод" placeholder="Введите промокод" autocomplete="off">
+          <button class="btn">Применить</button>
+        </form>
+        <p class="promo-status small" id="promo-status" role="status"></p>
+        <div id="cart-totals"></div>
+        <button class="btn btn--primary btn--block" id="checkout-button" type="button" data-action="go" data-page="checkout">Перейти к оформлению</button>
+        <p class="muted small note">Доставка рассчитывается при оформлении заказа</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== Оформление заказа ===== -->
+  <section class="frame container page" id="checkout-frame" aria-label="Оформление заказа" hidden>
+    <button class="link-btn back" type="button" data-action="go" data-page="cart"><svg aria-hidden="true"><use href="#arrow-icon"/></svg> Вернуться в корзину</button>
+    <div class="page-title"><h1 tabindex="-1">Оформление заказа</h1></div>
+    <form class="two-col" id="order-form">
+      <div class="stack">
+        <section class="panel box">
+          <h2>Данные для доставки</h2>
+          <label class="form-field"><span>Имя</span><input name="name" autocomplete="given-name" required placeholder="Ваше имя"></label>
+          <label class="form-field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" required placeholder="+375 29 123-45-67"></label>
+          <label class="form-field"><span>Адрес доставки</span><input name="address" autocomplete="street-address" required placeholder="Город, улица, дом, квартира"></label>
+        </section>
+        <section class="panel box">
+          <h2>Способ оплаты</h2>
+          <fieldset class="payment" aria-label="Способ оплаты">
+            <label><input type="radio" name="payment" value="Карта онлайн" checked> Карта онлайн</label>
+            <label><input type="radio" name="payment" value="ЕРИП"> ЕРИП</label>
+            <label><input type="radio" name="payment" value="При получении"> При получении</label>
+          </fieldset>
+        </section>
+      </div>
+      <aside class="panel box summary">
+        <h2>Детали заказа</h2>
+        <div id="order-items"></div>
+        <div id="order-totals"></div>
+        <button class="btn btn--primary btn--block">Подтвердить и оплатить заказ</button>
+        <p class="muted small note">Демо-оформление · списания средств не будет</p>
+      </aside>
+    </form>
+  </section>
+</main>
+
+<dialog id="success">
+  <div class="success-mark" aria-hidden="true">✓</div>
+  <h2>Заказ успешно оформлен</h2>
+  <p id="success-message"></p>
+  <form method="dialog"><button class="btn btn--primary btn--block">Продолжить покупки</button></form>
+</dialog>
+
+<dialog id="offer-dialog">
+  <h2>Скидка 10% на первый заказ</h2>
+  <p>Введите промокод <strong>APP10</strong> в корзине, чтобы посмотреть, как применяется скидка.</p>
+  <form method="dialog"><button class="btn btn--primary btn--block">Понятно</button></form>
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/smartfit.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
